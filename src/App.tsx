@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { AntiPatternForm } from './components/AntiPatternForm';
 import { GoodPatternForm } from './components/GoodPatternForm';
 import { AntiPatternNavigation } from './components/AntiPatternNavigation';
@@ -21,6 +21,11 @@ export default function App() {
     { id: 'navigation', label: 'Navegação', description: 'Padrões de menu e navegação' },
     { id: 'loading', label: 'Estados de Carregamento', description: 'Padrões de feedback e carregamento' },
   ];
+
+  // Reset reveal state when changing examples
+  useEffect(() => {
+    setIsRevealed(false);
+  }, [activeExample]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
@@ -62,17 +67,15 @@ export default function App() {
             <ArrowLeftRight className="size-4" />
             {showGoodPattern ? 'Ver Padrão A' : 'Ver Padrão B'}
           </Button>
-          {!isRevealed && (
-            <Button
-              onClick={() => setIsRevealed(true)}
-              variant="default"
-              size="lg"
-              className="gap-2"
-            >
-              <Eye className="size-4" />
-              Revelar Qual é o Bom Padrão
-            </Button>
-          )}
+          <Button
+            onClick={() => setIsRevealed(!isRevealed)}
+            variant={isRevealed ? "outline" : "default"}
+            size="lg"
+            className="gap-2"
+          >
+            <Eye className="size-4" />
+            {isRevealed ? 'Esconder Padrões' : 'Revelar Qual é o Bom Padrão'}
+          </Button>
         </div>
 
         {/* Pattern Display - Only one visible at a time */}
